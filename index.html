@@ -1,0 +1,44 @@
+<!DOCTYPE html>  
+<html lang="pt-br">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>Mensagens Recebidas</title>  
+</head>  
+<body>  
+  
+<h2>📥 Mensagens Recebidas</h2>  
+  
+<ul id="lista"></ul>  
+  
+<script type="module">  
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";  
+  import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";  
+  
+  // ✅ Cole aqui o mesmo firebaseConfig  
+  const firebaseConfig = {  
+  apiKey: "AIzaSyDFePowaiOUz05xnITmoLmmgqZQ4CxzIe0",  
+  authDomain: "enviar-65558.firebaseapp.com",  
+  databaseURL: "https://enviar-65558-default-rtdb.firebaseio.com",  
+  projectId: "enviar-65558",  
+  storageBucket: "enviar-65558.firebasestorage.app",  
+  messagingSenderId: "276566880954",  
+  appId: "1:276566880954:web:edf7e5acbf7db0c5ae8883"  
+  };  
+  
+  const app = initializeApp(firebaseConfig);  
+  const db = getDatabase(app);  
+  
+  const lista = document.getElementById("lista");  
+  
+  onChildAdded(ref(db, "mensagens"), (snapshot) => {  
+    const dado = snapshot.val();  
+  
+    const item = document.createElement("li");  
+    item.innerHTML = `<b>${dado.nome}:</b> ${dado.texto}`;  
+  
+    lista.appendChild(item);  
+  });  
+</script>  
+  
+</body>  
+</html>
